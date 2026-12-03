@@ -1,60 +1,105 @@
+
+/* =========================================================
+   LA CUCHA | PORTAFOLIO DE SERVICIOS ADMINISTRATIVOS
+   Estilos corporativos + optimización responsive
+   ========================================================= */
+
+/* =========================
+   1. CONFIGURACIÓN GENERAL
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
-  background-color: #FFFDF9;
-  color: #1E293B;
-}
-.brand-gradient {
-  background: linear-gradient(135deg, #F97316 0%, #EA580C 60%, #DC2626 100%);
-}
-.gold-badge {
-  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
-}
-.nav-link.active {
-  color: #EA580C;
-  background-color: #FFF7ED;
-  border-bottom: 2px solid #F97316;
-}
-/* Estilos de impresión limpios para los formatos GTC 185 */
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #printable-form-area, #printable-form-area * {
-    visibility: visible;
-  }
-  #printable-form-area {
-    position: absolute;
-    left: 0;
-    top: 0;
+    background-color: #FFFDF9;
+    color: #1E293B;
+    overflow-x: hidden;
     width: 100%;
-    box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
-  }
-  .no-print {
-    display: none !important;
-  }
+    min-width: 320px;
 }
-/* Animación suave para pestañas y modales */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.brand-gradient {
+    background: linear-gradient(
+        135deg,
+        #F97316 0%,
+        #EA580C 60%,
+        #DC2626 100%
+    );
+}
+
+.gold-badge {
+    background: linear-gradient(
+        135deg,
+        #FACC15 0%,
+        #F59E0B 100%
+    );
+}
+
+.nav-link.active {
+    color: #EA580C;
+    background-color: #FFF7ED;
+    border-bottom: 2px solid #F97316;
+}
+
+/* =========================
+   2. ANIMACIONES
+   ========================= */
+
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
 .animate-panel {
-  animation: fadeSlideUp 0.3s ease-out forwards;
+    animation: fadeSlideUp 0.3s ease-out forwards;
 }
 
-/* CUSTOM */
-.img-comida-rapida{
-  border-radius: 10px;
-  transition: 0.5s;
+/* =========================
+   3. IMAGEN PRINCIPAL
+   ========================= */
+
+.img-comida-rapida {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.4s ease;
 }
 
-.img-comida-rapida img{
-  border-radius: 10px;
+.img-comida-rapida img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform 0.5s ease;
 }
 
-.relative.overflow-hidden.rounded-3xl.bg-white.border.border-orange-200\/80.shadow-soft.p-6.sm\:p-10.lg\:p-12:hover .img-comida-rapida{
-  scale: 1.05;
+.img-comida-rapida:hover img {
+    transform: scale(1.035);
 }
+
+/* =========================
+   4. CURSOR PERSONALIZADO
+   ========================= */
 
 #ketchup-cursor {
     position: fixed;
@@ -83,20 +128,708 @@ body {
         opacity: 0;
         transform: translate(-50%, -50%) scale(0.2);
     }
+
     35% {
         opacity: 1;
         transform: translate(-50%, -50%) scale(1);
     }
+
     100% {
         opacity: 0;
         transform: translate(-50%, -50%) scale(0.75);
     }
 }
 
-html,
-body,
-body *,
-body *::before,
-body *::after {
-    cursor: none !important;
+/* Cursor personalizado solamente en dispositivos con mouse */
+
+@media (hover: hover) and (pointer: fine) {
+    html,
+    body,
+    body *,
+    body *::before,
+    body *::after {
+        cursor: none !important;
+    }
+}
+
+/* En celulares se recupera el comportamiento táctil normal */
+
+@media (hover: none), (pointer: coarse) {
+    html,
+    body,
+    body *,
+    body *::before,
+    body *::after {
+        cursor: auto !important;
+    }
+
+    #ketchup-cursor,
+    .ketchup-splash {
+        display: none !important;
+    }
+}
+
+/* =========================
+   5. IMPRESIÓN GTC 185
+   ========================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #printable-form-area,
+    #printable-form-area * {
+        visibility: visible;
+    }
+
+    #printable-form-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #printable-form-area input,
+    #printable-form-area textarea,
+    #printable-form-area select {
+        color: #1E293B !important;
+        background: transparent !important;
+    }
+
+    #printable-form-area button {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   6. TABLETS
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    html {
+        scroll-padding-top: 85px;
+    }
+
+    main {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    header .h-20 {
+        height: 72px;
+    }
+
+    .img-comida-rapida img {
+        max-height: 360px;
+    }
+
+    #printable-form-area {
+        overflow: hidden;
+    }
+
+    #org-detail-panel {
+        align-items: stretch;
+    }
+
+    #service-modal > div {
+        max-width: 90%;
+    }
+}
+
+/* =========================================================
+   7. CELULARES
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    /* GENERAL */
+
+    html {
+        scroll-padding-top: 78px;
+    }
+
+    body {
+        overflow-x: hidden;
+        font-size: 14px;
+    }
+
+    main {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 14px;
+        gap: 42px;
+    }
+
+    main > section {
+        width: 100%;
+        min-width: 0;
+        scroll-margin-top: 85px;
+    }
+
+    /* BARRA DEL EQUIPO SENA */
+
+    body > div:first-child {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    body > div:first-child .max-w-7xl {
+        gap: 5px;
+    }
+
+    /* ENCABEZADO Y NAVEGACIÓN */
+
+    header {
+        width: 100%;
+    }
+
+    header .h-20 {
+        height: 68px;
+    }
+
+    header .max-w-7xl {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    header a[href="#inicio"] {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    header a[href="#inicio"] > div:first-child {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    header a[href="#inicio"] .text-xl {
+        font-size: 17px;
+    }
+
+    header a[href="#inicio"] p {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    header a[href="#inicio"] .text-\[10px\] {
+        font-size: 8px;
+    }
+
+    header .brand-gradient {
+        padding: 9px 11px;
+        font-size: 11px;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    #mobile-menu {
+        max-height: calc(100dvh - 68px);
+        overflow-y: auto;
+    }
+
+    #mobile-menu .nav-link {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* HERO PRINCIPAL */
+
+    #inicio > div:first-child {
+        padding: 22px 18px;
+        border-radius: 22px;
+    }
+
+    #inicio > div:first-child .grid {
+        gap: 24px;
+    }
+
+    #inicio h1 {
+        font-size: clamp(27px, 7vw, 36px);
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    #inicio .text-lg {
+        font-size: 16px;
+    }
+
+    #inicio .text-xl {
+        font-size: 17px;
+    }
+
+    #inicio .img-comida-rapida {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    #inicio .img-comida-rapida img {
+        width: 100%;
+        max-height: 280px;
+        object-fit: cover;
+    }
+
+    /* TARJETAS MISIÓN, VISIÓN E HISTORIA */
+
+    #inicio article {
+        min-width: 0;
+    }
+
+    #inicio article h2 {
+        font-size: 18px;
+    }
+
+    #inicio article p {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    /* GALERÍA DE PRODUCTOS */
+
+    #inicio .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #inicio .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 article {
+        min-width: 0;
+    }
+
+    #inicio article .relative.h-48 {
+        height: 135px;
+    }
+
+    #inicio article .relative.h-48 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    #inicio article .p-4 {
+        padding: 11px;
+    }
+
+    #inicio article .font-display.text-base {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    #inicio article .text-xs {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    #inicio article .px-4.pb-4 {
+        padding: 9px;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    /* LÍNEA DE TIEMPO */
+
+    #inicio .grid.md\:grid-cols-3 {
+        gap: 12px;
+    }
+
+    /* IDENTIDAD Y ORGANIGRAMA */
+
+    #identidad h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    #identidad h3 {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    #identidad .org-node {
+        max-width: 100%;
+    }
+
+    #org-detail-panel {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    #org-detail-panel h4 {
+        font-size: 14px;
+    }
+
+    #org-detail-panel p,
+    #org-detail-panel div {
+        overflow-wrap: anywhere;
+    }
+
+    #identidad .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #identidad .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 > div {
+        padding: 13px;
+        min-width: 0;
+    }
+
+    #identidad .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 h4 {
+        font-size: 13px;
+    }
+
+    #identidad .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 p {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    /* CATÁLOGO DE SERVICIOS */
+
+    #catalogo h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    #catalogo .flex.flex-col.sm\:flex-row {
+        width: 100%;
+    }
+
+    #service-search,
+    #service-area-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #services-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    /* BANNER MESA DE AYUDA */
+
+    #catalogo .rounded-3xl.bg-gradient-to-r {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    #catalogo .rounded-3xl.bg-gradient-to-r h3 {
+        font-size: 19px;
+        line-height: 1.35;
+    }
+
+    /* ANS Y CANALES */
+
+    #ans-canales h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    #ans-canales .overflow-x-auto {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #ans-canales table {
+        min-width: 700px;
+        font-size: 12px;
+    }
+
+    #ans-canales th,
+    #ans-canales td {
+        padding: 12px;
+    }
+
+    #ans-canales .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #ans-canales .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 > div {
+        padding: 13px;
+        min-width: 0;
+    }
+
+    #ans-canales .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 h4 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    #ans-canales .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* CALCULADORA KPI */
+
+    #ans-canales .grid.grid-cols-1.md\:grid-cols-3 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    #ans-canales input[type="number"] {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* FORMATOS OFICIALES */
+
+    #formatos h2 {
+        font-size: 24px;
+        line-height: 1.25;
+    }
+
+    #formatos .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    #formatos .form-selector-btn {
+        padding: 12px 10px;
+        min-width: 0;
+    }
+
+    #formatos .form-selector-btn span:last-child {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    #printable-form-area {
+        border-radius: 18px;
+    }
+
+    #printable-form-area > .grid {
+        grid-template-columns: 1fr;
+    }
+
+    #printable-form-area > .grid > div {
+        border-right: 0 !important;
+        border-bottom: 1px solid #cbd5e1;
+    }
+
+    #doc-form-body {
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    #printable-form-area input,
+    #printable-form-area select,
+    #printable-form-area textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #printable-form-area table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #printable-form-area > div:last-child {
+        padding: 14px;
+    }
+
+    #printable-form-area > div:last-child .grid {
+        gap: 8px;
+    }
+
+    #printable-form-area > div:last-child .grid > div {
+        font-size: 9px;
+    }
+
+    #printable-form-area > div:last-child .flex {
+        flex-wrap: wrap;
+    }
+
+    #printable-form-area button {
+        flex: 1;
+        justify-content: center;
+        min-width: 110px;
+    }
+
+    /* MODALES */
+
+    #service-modal,
+    #ticket-modal {
+        align-items: flex-start;
+        padding: 12px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #service-modal > div,
+    #ticket-modal > div {
+        width: 100%;
+        max-width: 100%;
+        margin: 12px auto;
+        border-radius: 20px;
+    }
+
+    #service-modal #modal-service-header {
+        padding: 18px;
+    }
+
+    #service-modal #modal-service-body {
+        max-height: none;
+        padding: 18px;
+        overflow-y: visible;
+    }
+
+    #ticket-modal form {
+        padding: 18px;
+    }
+
+    #ticket-modal input,
+    #ticket-modal select,
+    #ticket-modal textarea {
+        width: 100%;
+        min-width: 0;
+        font-size: 14px;
+    }
+
+    #ticket-modal .grid.grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #ticket-modal .flex.justify-end {
+        flex-wrap: wrap;
+    }
+
+    /* NOTIFICACIONES */
+
+    #toast-box {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        width: auto;
+        max-width: calc(100% - 24px);
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* FOOTER */
+
+    footer {
+        margin-top: 45px;
+    }
+
+    footer .max-w-7xl {
+        padding: 30px 18px;
+    }
+
+    footer .grid {
+        gap: 25px;
+    }
+
+    footer .md\:text-right {
+        text-align: left;
+    }
+
+}
+
+/* =========================================================
+   8. CELULARES PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    main {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    header a[href="#inicio"] .text-xl {
+        font-size: 15px;
+    }
+
+    header a[href="#inicio"] > div:first-child {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+    }
+
+    header .brand-gradient {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    #inicio h1 {
+        font-size: 26px;
+    }
+
+    #inicio .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #inicio article .relative.h-48 {
+        height: 190px;
+    }
+
+    #identidad .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4,
+    #ans-canales .grid.grid-cols-1.md\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #formatos .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #ans-canales .flex.flex-wrap.gap-2 {
+        gap: 5px;
+    }
+
+    #ans-canales .ans-filter-btn {
+        font-size: 10px;
+        padding: 8px 9px;
+    }
+
+}
+
+/* =========================================================
+   9. AJUSTES PARA PANTALLAS MUY PEQUEÑAS
+   ========================================================= */
+
+@media (max-width: 350px) {
+
+    header .brand-gradient span {
+        font-size: 9px;
+    }
+
+    header .brand-gradient {
+        padding: 7px;
+    }
+
+    #inicio > div:first-child {
+        padding: 17px 13px;
+    }
+
+    #inicio h1 {
+        font-size: 23px;
+    }
+
+    #org-detail-panel {
+        padding: 11px;
+    }
+
+    #formatos .form-selector-btn {
+        padding: 10px 8px;
+    }
+
 }
