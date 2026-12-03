@@ -1,0 +1,31 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="rotate(-38 32 32)">
+    <!-- Tapa -->
+    <path d="M25 4 Q25 2 28 2 H36 Q39 2 39 4 V9 H25 Z"
+          fill="#F4F4F4"/>
+
+    <!-- Cuello -->
+    <path d="M25 9 H39 V16 Q39 19 42 22
+             Q47 26 47 34 V51
+             Q47 59 39 60 H25
+             Q17 59 17 51 V34
+             Q17 26 22 22 Q25 19 25 16 Z"
+          fill="#D71920"/>
+
+    <!-- Reflejo lateral -->
+    <path d="M23 29 Q20 34 21 43"
+          fill="none"
+          stroke="#FF7777"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity=".8"/>
+
+    <!-- Base -->
+    <path d="M20 53 Q32 58 44 53"
+          fill="none"
+          stroke="#A91019"
+          stroke-width="1.5"
+          opacity=".5"/>
+  </g>
+</svg>

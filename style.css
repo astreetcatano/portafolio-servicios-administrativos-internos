@@ -1,0 +1,102 @@
+body {
+  background-color: #FFFDF9;
+  color: #1E293B;
+}
+.brand-gradient {
+  background: linear-gradient(135deg, #F97316 0%, #EA580C 60%, #DC2626 100%);
+}
+.gold-badge {
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+}
+.nav-link.active {
+  color: #EA580C;
+  background-color: #FFF7ED;
+  border-bottom: 2px solid #F97316;
+}
+/* Estilos de impresión limpios para los formatos GTC 185 */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-form-area, #printable-form-area * {
+    visibility: visible;
+  }
+  #printable-form-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+/* Animación suave para pestañas y modales */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-panel {
+  animation: fadeSlideUp 0.3s ease-out forwards;
+}
+
+/* CUSTOM */
+.img-comida-rapida{
+  border-radius: 10px;
+  transition: 0.5s;
+}
+
+.img-comida-rapida img{
+  border-radius: 10px;
+}
+
+.relative.overflow-hidden.rounded-3xl.bg-white.border.border-orange-200\/80.shadow-soft.p-6.sm\:p-10.lg\:p-12:hover .img-comida-rapida{
+  scale: 1.05;
+}
+
+#ketchup-cursor {
+    position: fixed;
+    width: 48px;
+    height: 48px;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 999999;
+    transform: translate(-15%, -15%) rotate(-15deg);
+    transition: transform 100ms ease;
+}
+
+.ketchup-splash {
+    position: fixed;
+    width: 75px;
+    height: 75px;
+    pointer-events: none;
+    z-index: 999998;
+    transform: translate(-50%, -50%) scale(0);
+    animation: ketchup-pop 450ms ease-out forwards;
+}
+
+@keyframes ketchup-pop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+    35% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.75);
+    }
+}
+
+html,
+body,
+body *,
+body *::before,
+body *::after {
+    cursor: none !important;
+}

@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cucha | Portafolio de Servicios Administrativos Internos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cucha: {
+              bg: '#FFFDF9',
+              surface: '#FFFFFF',
+              orange: '#F97316',
+              orangeDark: '#EA580C',
+              yellow: '#FACC15',
+              yellowDark: '#EAB308',
+              green: '#16A34A',
+              red: '#DC2626',
+              ink: '#1E293B',
+              muted: '#64748B'
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(249, 115, 22, 0.12)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="antialiased selection:bg-orange-200 selection:text-orange-900">
+  
+  
+<!-- Barra de Identificación del Equipo Desarrollador SENA -->
+<div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-orange-500/30 no-print">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+      <span class="inline-flex items-center gap-1.5 font-semibold text-amber-400">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+        EQUIPO DESARROLLADOR
+      </span>
+
+      <span class="hidden sm:inline text-slate-500">|</span>
+
+      <span class="text-slate-300">
+        SENA • Tecnólogo en Gestión Administrativa (Ficha 3313680)
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
+      <span>
+        <span class="font-semibold text-slate-200">Integrantes:</span>
+        Emily Echavarría Pérez • Mariana Betancur Álvarez • Edwin Alexander Cataño Calle • Kelly Tapia
+      </span>
+
+      <span class="hidden sm:inline text-slate-600">|</span>
+
+      <span>
+        <span class="font-semibold text-orange-300">Instructora:</span>
+        Luz Piedad Gutiérrez García
+      </span>
+    </div>
+
+  </div>
+</div>
+
+  
+  <!-- Menú Principal Sticky -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Corporativo + Nombre -->
+        <a href="#inicio" onclick="navigateTo('inicio')" class="flex items-center gap-3 group focus:outline-none">
+          <!-- SVG Ilustrado del Logo Oficial La Cucha -->
+          <div class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 p-1 shadow-sm group-hover:scale-105 transition-transform flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo La Cucha">
+              <!-- Caja de papas roja -->
+              <path d="M68 42 L106 48 L98 96 C97 100 93 102 89 101 L66 96 Z" fill="#DC2626" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Papas fritas amarillas -->
+              <rect x="71" y="20" width="7" height="28" rx="3" transform="rotate(-10 71 20)" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="81" y="16" width="7" height="30" rx="3" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="91" y="19" width="7" height="29" rx="3" transform="rotate(8 91 19)" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="99" y="25" width="7" height="26" rx="3" transform="rotate(16 99 25)" fill="#EAB308" stroke="#1E293B" stroke-width="2.5"/>
+              <!-- Pan superior hamburguesa -->
+              <path d="M16 64 C16 44 74 44 74 64 Z" fill="#F97316" stroke="#1E293B" stroke-width="3.5"/>
+              <circle cx="32" cy="54" r="1.8" fill="#FEF08A"/>
+              <circle cx="45" cy="51" r="1.8" fill="#FEF08A"/>
+              <circle cx="58" cy="55" r="1.8" fill="#FEF08A"/>
+              <!-- Lechuga verde fresca -->
+              <path d="M13 68 Q22 62 30 68 Q38 62 46 68 Q54 62 62 68 Q70 62 77 68 L75 74 L15 74 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Tomate rojo y queso amarillo -->
+              <rect x="17" y="74" width="56" height="5" rx="2.5" fill="#DC2626" stroke="#1E293B" stroke-width="2.5"/>
+              <polygon points="22,79 36,79 29,88" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <polygon points="50,79 66,79 58,88" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <!-- Carne artesanal -->
+              <rect x="16" y="81" width="58" height="9" rx="4.5" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+              <!-- Pan inferior -->
+              <path d="M18 90 L72 90 C72 98 64 102 45 102 C26 102 18 98 18 90 Z" fill="#FB923C" stroke="#1E293B" stroke-width="3.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">LA <span class="text-orange-600">CUCHA</span></span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Medellín</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">Portafolio de Soporte Administrativo</p>
+          </div>
+        </a>
+        
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Menú principal">
+          <button onclick="navigateTo('inicio')" data-nav="inicio" class="nav-link active px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-orange-50/70 transition-all">
+            Quiénes Somos
+          </button>
+          <button onclick="navigateTo('identidad')" data-nav="identidad" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-orange-50/70 transition-all">
+            Identidad y Clientes
+          </button>
+          <button onclick="navigateTo('catalogo')" data-nav="catalogo" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-orange-50/70 transition-all">
+            Catálogo de Servicios
+          </button>
+          <button onclick="navigateTo('ans-canales')" data-nav="ans-canales" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-orange-50/70 transition-all">
+            ANS y Canales
+          </button>
+          <button onclick="navigateTo('formatos')" data-nav="formatos" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:text-orange-600 hover:bg-orange-50/70 transition-all">
+            Formatos Oficiales
+          </button>
+        </nav>
+        
+        <!-- Botón Rápido Radicador & Menú Móvil -->
+        <div class="flex items-center gap-2">
+          <button onclick="openTicketModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl brand-gradient text-white text-sm font-bold shadow-md hover:shadow-lg hover:brightness-105 active:scale-95 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span class="hidden sm:inline">Crear Solicitud</span>
+            <span class="sm:hidden">Crear</span>
+          </button>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-orange-50 hover:text-orange-600" aria-label="Abrir menú">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-orange-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button onclick="navigateTo('inicio'); toggleMobileMenu()" data-nav="inicio" class="nav-link active block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700">1. Inicio / Quiénes Somos (Misión y Visión)</button>
+      <button onclick="navigateTo('identidad'); toggleMobileMenu()" data-nav="identidad" class="nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700">2. Identidad del Área y Clientes Internos</button>
+      <button onclick="navigateTo('catalogo'); toggleMobileMenu()" data-nav="catalogo" class="nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700">3. Catálogo de Servicios (Fichas Técnicas)</button>
+      <button onclick="navigateTo('ans-canales'); toggleMobileMenu()" data-nav="ans-canales" class="nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700">4. Acuerdos ANS, Canales y KPIs</button>
+      <button onclick="navigateTo('formatos'); toggleMobileMenu()" data-nav="formatos" class="nav-link block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-slate-700">5. Anexos: Formatos Oficiales GTC 185</button>
+    </div>
+  </header>
+  
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+    
+    <!-- =====================================================================
+    SECCIÓN 1: INICIO / QUIÉNES SOMOS (MISIÓN, VISIÓN, RESEÑA HISTÓRICA)
+    ====================================================================== -->
+    <section id="inicio" class="scroll-mt-24 space-y-10 animate-panel">
+      <!-- Hero Banner Corporativo -->
+      <div class="relative overflow-hidden rounded-3xl bg-white border border-orange-200/80 shadow-soft p-6 sm:p-10 lg:p-12">
+        <!-- Decoración geométrica sutil de fondo -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-orange-100/70 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-100/70 blur-2xl pointer-events-none"></div>
+        
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+              Unidad de Negocio Gastronómica • Barrio Tricentenario
+            </div>
+            
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+              Portafolio de <span class="text-transparent bg-clip-text brand-gradient">Servicios Administrativos</span> Internos
+            </h1>
+            
+            <p class="text-lg sm:text-xl font-bold text-orange-600 italic">
+              «¡El sabor que nos une, la eficiencia que nos mueve!»
+            </p>
+            
+            <p class="text-slate-600 text-base leading-relaxed">
+              Catálogo institucional de soluciones administrativas diseñado para articular, abastecer y respaldar a cada funcionario de <strong>Comidas Rápidas La Cucha</strong> en Medellín, garantizando continuidad operativa, trazabilidad documental y excelencia en el servicio al cliente interno.
+            </p>
+          </div>
+          
+          <!-- Ilustración Corporativa Vectorial Hero -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="img-comida-rapida w-full max-w-md bg-gradient-to-br from-orange-50 via-amber-50 to-white rounded-3xl border border-orange-200/80 p-6 shadow-card relative">
+              <img src="img/camida-rapida.jpg" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tarjetas Estratégicas: Misión, Visión y Reseña Histórica -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Misión -->
+        <article class="bg-white rounded-3xl p-7 border border-orange-100 shadow-card hover:border-orange-300 transition-all flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-extrabold text-slate-900">Misión Institucional</h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">Propósito</span>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Brindar a nuestros clientes una experiencia gastronómica de comida rápida excepcional en la ciudad de Medellín, ofreciendo productos de alta calidad elaborados con ingredientes frescos, salsas artesanales y porciones generosas, respaldados por una atención ágil, cálida y eficiente lograda gracias a un <strong>soporte administrativo interno coordinado, profesional y enfocado en la mejora continua</strong>.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-orange-600">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            Enfoque en calidad gastronómica y soporte interno
+          </div>
+        </article>
+        
+        <!-- Visión -->
+        <article class="bg-white rounded-3xl p-7 border border-amber-200/80 shadow-card hover:border-amber-400 transition-all flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </div>
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-extrabold text-slate-900">Visión al 2029</h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300">Proyección</span>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Para el año <strong>2029</strong>, La Cucha se consolidará como una marca líder y altamente competitiva en el sector de comidas rápidas del <strong>Valle de Aburrá</strong>, destacándose por la estandarización integral de sus procesos administrativos y operacionales, el compromiso con el bienestar integral de sus trabajadores internos y la apertura estratégica de nuevas sedes bajo un modelo de gestión franquiciable y sostenible.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-amber-700">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Modelo estandarizado y franquiciable en el Valle de Aburrá
+          </div>
+        </article>
+        
+        <!-- Reseña Histórica Interactiva -->
+        <article class="bg-white rounded-3xl p-7 border border-green-200/80 shadow-card hover:border-green-400 transition-all flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-extrabold text-slate-900">Quiénes Somos</h2>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-green-200">Desde 2020</span>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Nacimos el <strong>16 de marzo de 2020</strong> en el barrio <strong>Tricentenario (Medellín)</strong> como un emprendimiento familiar con un carrito metálico de hamburguesas caseras, salchipapas y salsas secretas. Hoy somos un local comercial consolidado con plancha industrial, salón y domicilios, pasando de <strong>35 a 520 pedidos semanales</strong> (+1.385%).
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-center">
+            <div class="bg-slate-50 rounded-xl p-2">
+              <span class="block text-xs text-slate-500">2020 (Inicio)</span>
+              <span class="font-bold text-slate-800 text-sm">35 ped/sem</span>
+            </div>
+            <div class="bg-green-50 rounded-xl p-2 border border-green-200">
+              <span class="block text-xs text-green-700">2026 (Local)</span>
+              <span class="font-bold text-green-800 text-sm">520 ped/sem</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      
+      <!-- Galería Real de Productos Estrella y Estándares Operativos -->
+      <div class="bg-white rounded-3xl border border-orange-200/80 p-6 sm:p-8 shadow-card space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Línea Misional • Estándares BPM y PEPS</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Productos Estrella y Trazabilidad Operativa</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Cada preparación de nuestro menú cuenta con soporte administrativo de aprovisionamiento fresco (rotación PEPS cada 48h), control de cadena de frío INVIMA y tiempos ANS de despacho.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-orange-50 text-orange-700 border border-orange-200">Plancha: 8-10 min</span>
+            <span class="px-3 py-1.5 rounded-xl bg-green-50 text-green-700 border border-green-200">Despacho: 12-15 min</span>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Producto 1: Hamburguesa Artesanal -->
+          <article class="group rounded-2xl border border-slate-200/90 bg-cucha-bg overflow-hidden shadow-sm hover:shadow-md hover:border-orange-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+                <img src="image_generation_content/2606632626638077828" onerror="this.onerror=null;this.src='img/hamburgesa.jpg';" alt="Hamburguesa Artesanal La Cucha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-orange-600 text-white text-[11px] font-extrabold shadow">Producto Insignia</span>
+              </div>
+              <div class="p-4 space-y-2">
+                <h4 class="font-display font-extrabold text-slate-900 text-base">Hamburguesa Artesanal La Cucha</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Carne artesanal fresca, vegetales seleccionados de Plaza Minorista, queso fundido y salsas secretas de la casa.
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-bold">
+              <span class="text-green-700">Frío: 0 °C a 4 °C</span>
+              <span class="text-orange-600">PEPS: 48 horas</span>
+            </div>
+          </article>
+          
+          <!-- Producto 2: Salchipapa Especial -->
+          <article class="group rounded-2xl border border-slate-200/90 bg-cucha-bg overflow-hidden shadow-sm hover:shadow-md hover:border-amber-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+                <img src="image_generation_content/2817113173239304598" onerror="this.onerror=null;this.src='img/Salchipapas.jpeg';" alt="Salchipapa Especial de la Casa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amber-400 text-slate-900 text-[11px] font-extrabold shadow">Alta Demanda</span>
+              </div>
+              <div class="p-4 space-y-2">
+                <h4 class="font-display font-extrabold text-slate-900 text-base">Salchipapa Especial de la Casa</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Papas francesas doradas al punto exacto con salchicha premium, queso gratinado y aderezos artesanales variados.
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-bold">
+              <span class="text-green-700">Congelado: -18 °C</span>
+              <span class="text-amber-700">PEPS: 5 días</span>
+            </div>
+          </article>
+          
+          <!-- Producto 3: Burrito y Wrap de Pollo -->
+          <article class="group rounded-2xl border border-slate-200/90 bg-cucha-bg overflow-hidden shadow-sm hover:shadow-md hover:border-green-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+                <img src="image_generation_content/7269010361574267801" onerror="this.onerror=null;this.src='img/burrito.jpg';" alt="Burrito y Wrap de Pollo a la Plancha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-green-600 text-white text-[11px] font-extrabold shadow">Línea Plancha</span>
+              </div>
+              <div class="p-4 space-y-2">
+                <h4 class="font-display font-extrabold text-slate-900 text-base">Burrito y Wrap de Pollo</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Pechuga de pollo sazonada a la plancha industrial con vegetales frescos, tortilla dorada y salsas de la casa.
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-bold">
+              <span class="text-green-700">Frío: 0 °C a 4 °C</span>
+              <span class="text-orange-600">PEPS: 48 horas</span>
+            </div>
+          </article>
+          
+          <!-- Producto 4: Perro Caliente Especial -->
+          <article class="group rounded-2xl border border-slate-200/90 bg-cucha-bg overflow-hidden shadow-sm hover:shadow-md hover:border-red-400 transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-slate-100">
+                <img src="image_generation_content/11213007716563635154" onerror="this.onerror=null;this.src='img/perro-caliente.jpg';" alt="Perro Caliente Especial La Cucha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold shadow">Favorito Nocturno</span>
+              </div>
+              <div class="p-4 space-y-2">
+                <h4 class="font-display font-extrabold text-slate-900 text-base">Perro Caliente Especial</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Pan artesanal fresco, salchicha americana, ripio de papa, queso fundido y combinación tradicional de salsas.
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-bold">
+              <span class="text-green-700">Control BPM Diario</span>
+              <span class="text-red-600">Despacho &lt; 3 min</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      
+      <!-- Línea de Tiempo de Evolución + Créditos Académicos SENA -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-slate-900">Trayectoria y Respaldo Institucional</h3>
+            <p class="text-sm text-slate-500">Articulación del proyecto formativo SENA con la unidad de negocio La Cucha</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold border border-orange-200">NTC 1486 &amp; GTC 185</span>
+            <span class="px-3 py-1 rounded-full bg-green-50 text-green-700 text-xs font-bold border border-green-200">Res. 2674 INVIMA</span>
+            <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold border border-red-200">ISO 9001:2015</span>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div class="p-4 rounded-2xl bg-orange-50/60 border border-orange-100">
+            <span class="text-xs font-extrabold text-orange-600 uppercase">Hito 01 • Marzo 2020</span>
+            <h4 class="font-bold text-slate-900 mt-1">Origen Artesanal</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Inicio en carrito ambulante en Tricentenario con recetas familiares y atención cercana al cliente.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-100">
+            <span class="text-xs font-extrabold text-amber-700 uppercase">Hito 02 • Formalización</span>
+            <h4 class="font-bold text-slate-900 mt-1">Sede Comercial Equipada</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Adecuación de planta física, cocina industrial, punto de caja y red de domicilios en Medellín.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-green-50/60 border border-green-100">
+            <span class="text-xs font-extrabold text-green-700 uppercase">Hito 03 • 2026 Estandarización</span>
+            <h4 class="font-bold text-slate-900 mt-1">Portafolio de Soporte Interno</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Implementación de 4 líneas administrativas, ANS medibles y trazabilidad documental GTC 185.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- =====================================================================
+    SECCIÓN 2: IDENTIDAD DEL ÁREA, ORGANIGRAMA Y SEGMENTACIÓN DE CLIENTES
+    ====================================================================== -->
+    <section id="identidad" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Estructura Organizacional</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Identidad del Área y Clientes Internos</h2>
+          <p class="text-slate-600 text-sm mt-1 max-w-2xl">Conoce nuestra departamentalización interna, el directorio de responsables y los segmentos de funcionarios a quienes brindamos soporte.</p>
+        </div>
+      </div>
+      
+      <!-- Organigrama Interactivo (Esquema de Departamentalización) -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-card">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-display text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+            Esquema de Departamentalización (Haz clic en cada cargo para ver su rol)
+          </h3>
+          <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">Planta Base: 7 Funcionarios</span>
+        </div>
+        
+        <!-- Nivel 1: Gerencia -->
+        <div class="flex flex-col items-center">
+          <button onclick="selectOrgRole('gerente')" id="org-gerente" class="org-node w-full max-w-xs p-4 rounded-2xl border-2 border-orange-500 bg-orange-50/70 text-center shadow-sm hover:shadow-md transition-all">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l4 3 5-7 5 7 4-3v9H3v-9z"/></svg>
+            </div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-700">Dirección Estratégica</span>
+            <h4 class="font-display font-extrabold text-slate-900 text-base mt-0.5">GERENTE GENERAL</h4>
+            <span class="inline-block mt-1.5 text-xs font-bold px-3 py-0.5 rounded-full bg-white text-orange-800 border border-orange-200">1 funcionario</span>
+          </button>
+          
+          <!-- Conector vertical y horizontal -->
+          <div class="w-0.5 h-6 bg-slate-300"></div>
+          <div class="w-3/4 max-w-2xl h-0.5 bg-slate-300 hidden md:block"></div>
+          
+          <!-- Nivel 2: Líderes y Auxiliares por Área -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-4 md:mt-0">
+            <!-- Columna Operativa -->
+            <div class="flex flex-col items-center">
+              <div class="w-0.5 h-5 bg-slate-300 hidden md:block"></div>
+              <button onclick="selectOrgRole('operativa')" id="org-operativa" class="org-node w-full p-4 rounded-2xl border-2 border-green-500/40 bg-white hover:border-green-500 text-center transition-all">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-green-100 text-green-700 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                </div>
+                <span class="text-[11px] font-extrabold uppercase text-green-700">Área Misional</span>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">LÍDER DE OPERATIVA</h4>
+                <p class="text-xs font-semibold text-green-800 mt-1">Planchero Líder • 1 funcionario</p>
+              </button>
+              <div class="w-0.5 h-4 bg-green-300"></div>
+              <div class="w-full p-3.5 rounded-xl bg-green-50/70 border border-green-200 text-center">
+                <div class="inline-flex items-center justify-center gap-1.5 text-green-800 font-bold text-xs">
+                  <svg class="w-4 h-4 text-green-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>AUXILIAR DE OPERATIVA</span>
+                </div>
+                <p class="text-[11px] font-semibold text-green-700 mt-1">Producción y BPM • 1 funcionario (+ refuerzos)</p>
+              </div>
+            </div>
+            
+            <!-- Columna Comercial -->
+            <div class="flex flex-col items-center">
+              <div class="w-0.5 h-5 bg-slate-300 hidden md:block"></div>
+              <button onclick="selectOrgRole('comercial')" id="org-comercial" class="org-node w-full p-4 rounded-2xl border-2 border-amber-500/40 bg-white hover:border-amber-500 text-center transition-all">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <span class="text-[11px] font-extrabold uppercase text-amber-700">Área Comercial</span>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">LÍDER DE COMERCIAL</h4>
+                <p class="text-xs font-semibold text-amber-800 mt-1">Cajero Principal • 1 funcionario</p>
+              </button>
+              <div class="w-0.5 h-4 bg-amber-300"></div>
+              <div class="w-full p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-center">
+                <div class="inline-flex items-center justify-center gap-1.5 text-amber-900 font-bold text-xs">
+                  <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                  <span>AUXILIAR DE COMERCIAL</span>
+                </div>
+                <p class="text-[11px] font-semibold text-amber-800 mt-1">Meseros y Domicilios • 1 funcionario (+ planta)</p>
+              </div>
+            </div>
+            
+            <!-- Columna Administrativa -->
+            <div class="flex flex-col items-center">
+              <div class="w-0.5 h-5 bg-slate-300 hidden md:block"></div>
+              <button onclick="selectOrgRole('administrativo')" id="org-administrativo" class="org-node w-full p-4 rounded-2xl border-2 border-red-500/40 bg-white hover:border-red-500 text-center transition-all">
+                <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <span class="text-[11px] font-extrabold uppercase text-red-600">Soporte Interno</span>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">LÍDER DE ADMINISTRATIVO</h4>
+                <p class="text-xs font-semibold text-red-700 mt-1">Compras, Archivo y Tesorería • 1 funcionario</p>
+              </button>
+              <div class="w-0.5 h-4 bg-red-300"></div>
+              <div class="w-full p-3.5 rounded-xl bg-red-50/70 border border-red-200 text-center">
+                <div class="inline-flex items-center justify-center gap-1.5 text-red-900 font-bold text-xs">
+                  <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  <span>AUXILIAR DE ADMINISTRATIVO</span>
+                </div>
+                <p class="text-[11px] font-semibold text-red-700 mt-1">Control Inventario y Frío • 1 funcionario</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Panel Dinámico de Detalle del Cargo Seleccionado -->
+        <div id="org-detail-panel" class="mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="md:col-span-2">
+            <span id="org-detail-badge" class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800">Dirección General</span>
+            <h4 id="org-detail-title" class="font-display font-bold text-slate-900 text-base mt-1">Gerente General / Propietario (1 funcionario)</h4>
+            <p id="org-detail-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Lidera la dirección estratégica, aprueba presupuestos de compras, supervisa los Acuerdos de Niveles de Servicio (ANS) y administra el canal oficial de WhatsApp Business «Soporte Administrativo La Cucha».
+            </p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-xs space-y-1">
+            <div class="font-bold text-slate-800">Entregables Clave:</div>
+            <div id="org-detail-docs" class="text-slate-600">Actas de comité, directivas internas, acuerdos comerciales e informes de gestión.</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Segmentación de Clientes Internos (Directriz Portafolio SENA) -->
+      <div class="space-y-4">
+        <h3 class="font-display text-xl font-extrabold text-slate-900">Segmentación de Nuestros Clientes Internos</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Segmento 1 -->
+          <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-extrabold text-sm">01</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700">Estratégico</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Directivos y Gerencia</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Requieren informes consolidados de KPIs, arqueos diarios de caja, conciliación de cuentas por pagar y custodia documental fiscal.
+            </p>
+          </div>
+          
+          <!-- Segmento 2 -->
+          <div class="bg-white rounded-2xl p-5 border border-green-100 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center font-extrabold text-sm">02</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-green-50 text-green-700">Misional</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Operativos (Cocina y Plancha)</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Planchero líder y auxiliares. Demandan materias primas frescas (PEPS), control de frío, EPP/dotación y mantenimiento inmediato de equipos.
+            </p>
+          </div>
+          
+          <!-- Segmento 3 -->
+          <div class="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-extrabold text-sm">03</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800">Atención</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Comerciales (Caja y Meseros)</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Requieren base de efectivo diaria ($150.000 a las 4:00 p.m.), rollos de papel térmico, talonarios de comanda y empaques antes de apertura.
+            </p>
+          </div>
+          
+          <!-- Segmento 4 -->
+          <div class="bg-white rounded-2xl p-5 border border-red-100 shadow-card hover:-translate-y-1 transition-transform">
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center font-extrabold text-sm">04</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700">Distribución</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Logística y Domiciliarios</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Repartidor de planta y externos de fin de semana. Necesitan empaques sellados, cajas térmicas óptimas y liquidación ágil de vales.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- =====================================================================
+    SECCIÓN 3: CATÁLOGO DE SERVICIOS (FICHAS TÉCNICAS INTERACTIVAS)
+    ====================================================================== -->
+    <section id="catalogo" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Catálogo Detallado • Ingeniería de Procesos</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Portafolio de Servicios Administrativos Internos</h2>
+          <p class="text-slate-600 text-sm mt-1 max-w-2xl">
+            Selecciona cualquiera de las 4 líneas estratégicas para desplegar su <strong>Ficha Técnica completa</strong> (alcance, entradas, flujo de proceso, salidas, ANS y centro de costos).
+          </p>
+        </div>
+        
+        <!-- Buscador y Filtro del Catálogo -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative">
+            <input type="text" id="service-search" oninput="filterServices()" placeholder="Buscar servicio, código o insumo..." class="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <select id="service-area-filter" onchange="filterServices()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-orange-500">
+            <option value="all">Todas las áreas beneficiarias</option>
+            <option value="Cocina">Cocina y Plancha</option>
+            <option value="Caja">Caja y Servicio</option>
+            <option value="Administración">Administración y Gerencia</option>
+            <option value="Planta">Toda la Planta</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- Grid de las 4 Líneas del Portafolio (Fichas Técnicas) -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Se renderiza dinámicamente con JS para máxima interactividad -->
+      </div>
+      
+      <!-- Banner Mesa de Ayuda Interna Oficial -->
+      <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-6 sm:p-8 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40 text-xs font-bold">
+            Mesa de Ayuda Interna Digital
+          </span>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold">¿Necesitas solicitar un servicio administrativo en tu turno?</h3>
+          <p class="text-slate-300 text-sm">
+            Evita pedidos informales de palabra. Genera un ticket oficial con código consecutivo, asignación automática de tiempo ANS y comprobante para el canal corporativo.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="openTicketModal()" class="px-6 py-3.5 rounded-2xl brand-gradient text-white font-bold text-sm shadow-md hover:brightness-110 transition-all flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+            Solicitudes
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- =====================================================================
+    SECCIÓN 4: ACUERDOS ANS, CANALES OFICIALES Y CALCULADORA KPI (SUTIL DEL MANUAL)
+    ====================================================================== -->
+    <section id="ans-canales" class="scroll-mt-24 space-y-10">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-green-700">Estándares de Calidad y Comunicación</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Acuerdos de Niveles de Servicio (ANS) y Canales</h2>
+        <p class="text-slate-600 text-sm mt-1 max-w-2xl">
+          Compromisos exigibles de tiempo de respuesta y protocolos oficiales de comunicación interna bajo la <strong>GTC 185</strong>.
+        </p>
+      </div>
+      
+      <!-- Matriz Interactiva ANS -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-card overflow-hidden">
+        <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-slate-900">Matriz de Tiempos ANS Exigibles</h3>
+            <p class="text-xs text-slate-500">Filtra por nivel de prioridad operativa para consultar los compromisos de atención</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterAns('all')" data-ans-btn="all" class="ans-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orange-600 text-white">Todos (7)</button>
+            <button onclick="filterAns('Alta')" data-ans-btn="Alta" class="ans-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Prioridad Alta</button>
+            <button onclick="filterAns('Media')" data-ans-btn="Media" class="ans-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">Prioridad Media</button>
+            <button onclick="filterAns('Programada')" data-ans-btn="Programada" class="ans-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-green-50 text-green-700 border border-green-200 hover:bg-green-100">Programada</button>
+          </div>
+        </div>
+        
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-6 font-bold">Categoría del Servicio</th>
+                <th class="py-3.5 px-6 font-bold">Requerimiento Específico</th>
+                <th class="py-3.5 px-6 font-bold">Área Beneficiaria</th>
+                <th class="py-3.5 px-6 font-bold">Prioridad</th>
+                <th class="py-3.5 px-6 font-bold">Tiempo Máximo ANS</th>
+              </tr>
+            </thead>
+            <tbody id="ans-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Canales Oficiales de Comunicación Interna (GTC 185) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Canal 1:  -->
+        <div class="bg-white rounded-2xl p-5 border border-orange-200/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 text-xs font-extrabold">PRESENCIAL</span>
+              <span class="text-xs font-bold text-slate-500">4:00 p. m.</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Pre-Turno</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Reunión obligatoria de <strong>10 minutos</strong> antes de apertura. Verifica stock inicial (proteínas, papas, pan), roles de limpieza y metas del turno.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-orange-600">
+            Lidera: Administrador o Planchero Líder
+          </div>
+        </div>
+        
+        <!-- Canal 2: Extensión Cocina-Caja con Speech Copiable -->
+        <div class="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">TELEFÓNICO</span>
+              <span class="text-xs font-bold text-slate-500">Hora Pico</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Extensión Cocina ↔ Caja</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Para validar pagos digitales, comandas especiales o alertas de agotados. Contestación inmediata bajo protocolo:
+            </p>
+            <div class="mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] italic text-amber-950">
+              "Unidad de negocio La Cucha, área de [Cocina/Caja], le habla [Nombre], ¿en qué le puedo colaborar?"
+            </div>
+          </div>
+          <button onclick="copySpeech()" class="mt-3 w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span id="copy-speech-label">Copiar Speech Oficial</span>
+          </button>
+        </div>
+        
+        <!-- Canal 3: WhatsApp Business -->
+        <div class="bg-white rounded-2xl p-5 border border-green-200/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-green-100 text-green-700 text-xs font-extrabold">DIGITAL</span>
+              <span class="text-xs font-bold text-slate-500">Grupo Cerrado</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">WhatsApp Corporativo</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Canal <strong>«Soporte Administrativo La Cucha»</strong> para evidencias fotográficas de facturas, reporte de averías técnicas y turnos. Prohibidos mensajes personales en turno.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-green-700">
+            Cumplimiento Ley 1010 de 2006
+          </div>
+        </div>
+        
+        <!-- Canal 4: Comunicaciones Escritas GTC 185 -->
+        <div class="bg-white rounded-2xl p-5 border border-red-200/80 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-extrabold">ESCRITO</span>
+              <span class="text-xs font-bold text-slate-500">GTC 185</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">Memorandos y Circulares</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Redacción formal estilo bloque con asunto directo, saludo, exposición objetiva y firma responsable (Times New Roman 11 / formatos codificados).
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-semibold text-red-600">
+            Archivo bajo Ley 594 de 2000
+          </div>
+        </div>
+      </div>
+      
+      <!-- Calculadora Interactiva de Indicadores KPI -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-6 border-b border-slate-100">
+          <div>
+            <h3 class="font-display text-lg font-extrabold text-slate-900">Control de Indicadores de Gestión (KPIs)</h3>
+            <p class="text-xs text-slate-500">Verifica en tiempo real el cumplimiento de las metas mensuales del soporte administrativo</p>
+          </div>
+          <span class="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200">Evaluación Bimensual &amp; Mensual</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <!-- KPI 1: ANS -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-slate-700 uppercase">1. Cumplimiento ANS</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-green-100 text-green-800">Meta: ≥ 95%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="text-slate-500 block mb-1">A tiempo:</label>
+                <input type="number" id="kpi-ans-ok" value="38" min="0" oninput="calculateKPIs()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
+              </div>
+              <div>
+                <label class="text-slate-500 block mb-1">Total recibidas:</label>
+                <input type="number" id="kpi-ans-total" value="40" min="1" oninput="calculateKPIs()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
+              </div>
+            </div>
+            <div class="pt-2 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Resultado:</span>
+              <span id="kpi-ans-result" class="text-xl font-black text-green-600">95.0% ✓</span>
+            </div>
+          </div>
+          
+          <!-- KPI 2: Mermas -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-slate-700 uppercase">2. Mermas de Insumos</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Meta: ≤ 2%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label class="text-slate-500 block mb-1">Descartado ($):</label>
+                <input type="number" id="kpi-merma-val" value="45000" min="0" step="5000" oninput="calculateKPIs()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
+              </div>
+              <div>
+                <label class="text-slate-500 block mb-1">Compras ($):</label>
+                <input type="number" id="kpi-merma-total" value="3000000" min="1" step="100000" oninput="calculateKPIs()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
+              </div>
+            </div>
+            <div class="pt-2 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Resultado:</span>
+              <span id="kpi-merma-result" class="text-xl font-black text-green-600">1.5% ✓</span>
+            </div>
+          </div>
+          
+          <!-- KPI 3: CSAT -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-slate-700 uppercase">3. Satisfacción (CSAT)</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-800">Meta: ≥ 4.2 / 5</span>
+            </div>
+            <div class="text-xs">
+              <label class="text-slate-500 block mb-1">Calificación promedio encuesta Likert (1 a 5):</label>
+              <input type="range" id="kpi-csat-range" min="1" max="5" step="0.1" value="4.6" oninput="calculateKPIs()" class="w-full accent-orange-600 mt-1">
+            </div>
+            <div class="pt-2 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Clima Interno:</span>
+              <span id="kpi-csat-result" class="text-xl font-black text-green-600">4.6 / 5.0 ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- =====================================================================
+    SECCIÓN 5: ANEXOS - FORMATOS OFICIALES INTERACTIVOS (GTC 185)
+    ====================================================================== -->
+    <section id="formatos" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-red-600">Anexos Normalizados • Control Documental</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Formatos Oficiales de Solicitud y Control</h2>
+          <p class="text-slate-600 text-sm mt-1 max-w-2xl">
+            Diligencia en línea cualquiera de los <strong>4 formatos codificados bajo la GTC 185</strong> para gestionar requerimientos internos, recepción PEPS, arqueo de caja o mantenimiento técnico.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Selector de los 4 Formatos Oficiales -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+        <button onclick="selectForm('FOR-ADM-01')" id="tab-FOR-ADM-01" class="form-selector-btn p-4 rounded-2xl border-2 border-orange-500 bg-orange-50 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-orange-700 block">FOR-ADM-01</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Requisición de Insumos y Papelería</span>
+        </button>
+        <button onclick="selectForm('FOR-OPE-02')" id="tab-FOR-OPE-02" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-green-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-green-700 block">FOR-OPE-02</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Chequeo Recepción y Frío (PEPS)</span>
+        </button>
+        <button onclick="selectForm('FOR-TES-03')" id="tab-FOR-TES-03" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-amber-700 block">FOR-TES-03</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Arqueo Diario de Caja y Vales</span>
+        </button>
+        <button onclick="selectForm('FOR-MAN-04')" id="tab-FOR-MAN-04" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-red-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-red-600 block">FOR-MAN-04</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Orden de Mantenimiento Técnico</span>
+        </button>
+      </div>
+      
+      <!-- Contenedor Interactivo del Formato Seleccionado (Estilo Documento GTC 185) -->
+      <div id="printable-form-area" class="bg-white rounded-3xl border-2 border-slate-300 shadow-card overflow-hidden">
+        <!-- Encabezado de Control de Calidad GTC 185 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 border-b-2 border-slate-300 bg-slate-50">
+          <div class="md:col-span-3 p-4 border-b md:border-b-0 md:border-r-2 border-slate-300 flex items-center justify-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-orange-500 text-white font-display font-black flex items-center justify-center text-lg">LC</div>
+            <div>
+              <div class="font-display font-extrabold text-slate-900 text-sm">LA CUCHA</div>
+              <div class="text-[10px] font-semibold text-slate-500">MEDELLÍN • COLOMBIA</div>
+            </div>
+          </div>
+          <div class="md:col-span-6 p-4 border-b md:border-b-0 md:border-r-2 border-slate-300 flex flex-col items-center justify-center text-center">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-orange-600">Sistema de Gestión Administrativa</span>
+            <h3 id="doc-header-title" class="font-display font-extrabold text-slate-900 text-base sm:text-lg mt-0.5">
+              FORMATO DE REQUISICIÓN DE INSUMOS Y PAPELERÍA
+            </h3>
+          </div>
+          <div class="md:col-span-3 p-3 text-xs space-y-1 bg-white">
+            <div class="flex justify-between"><span class="font-bold text-slate-500">Código:</span> <span id="doc-header-code" class="font-mono font-bold text-slate-900">FOR-ADM-01</span></div>
+            <div class="flex justify-between"><span class="font-bold text-slate-500">Versión:</span> <span class="font-semibold text-slate-800">02</span></div>
+            <div class="flex justify-between"><span class="font-bold text-slate-500">Vigencia:</span> <span class="font-semibold text-slate-800">2026</span></div>
+            <div class="flex justify-between"><span class="font-bold text-slate-500">Norma:</span> <span class="font-semibold text-orange-600">GTC 185</span></div>
+          </div>
+        </div>
+        
+        <!-- Cuerpo Dinámico del Formulario Editable -->
+        <div id="doc-form-body" class="p-6 sm:p-8 space-y-6">
+          <!-- Se inyecta dinámicamente según el formato seleccionado -->
+        </div>
+        
+        <!-- Pie de Control Documental (Elaboró, Revisó, Aprobó) y Botones -->
+        <div class="bg-slate-50 border-t-2 border-slate-300 p-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="grid grid-cols-3 gap-4 text-[11px] text-slate-600 w-full sm:w-auto">
+            <div><span class="font-bold text-slate-800 block">Elaboró:</span> Equipo SENA 3313680</div>
+            <div><span class="font-bold text-slate-800 block">Revisó:</span> Líder Administrativo</div>
+            <div><span class="font-bold text-slate-800 block">Aprobó:</span> Gerencia La Cucha</div>
+          </div>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end no-print">
+            <button onclick="saveFormToast()" class="px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Validar Registro
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Imprimir / PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  
+  <!-- Footer Corporativo -->
+  <footer class="bg-slate-900 text-slate-300 mt-20 border-t-4 border-orange-500 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div>
+          <div class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 p-1 shadow-sm group-hover:scale-105 transition-transform flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo La Cucha">
+              <!-- Caja de papas roja -->
+              <path d="M68 42 L106 48 L98 96 C97 100 93 102 89 101 L66 96 Z" fill="#DC2626" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Papas fritas amarillas -->
+              <rect x="71" y="20" width="7" height="28" rx="3" transform="rotate(-10 71 20)" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="81" y="16" width="7" height="30" rx="3" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="91" y="19" width="7" height="29" rx="3" transform="rotate(8 91 19)" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <rect x="99" y="25" width="7" height="26" rx="3" transform="rotate(16 99 25)" fill="#EAB308" stroke="#1E293B" stroke-width="2.5"/>
+              <!-- Pan superior hamburguesa -->
+              <path d="M16 64 C16 44 74 44 74 64 Z" fill="#F97316" stroke="#1E293B" stroke-width="3.5"/>
+              <circle cx="32" cy="54" r="1.8" fill="#FEF08A"/>
+              <circle cx="45" cy="51" r="1.8" fill="#FEF08A"/>
+              <circle cx="58" cy="55" r="1.8" fill="#FEF08A"/>
+              <!-- Lechuga verde fresca -->
+              <path d="M13 68 Q22 62 30 68 Q38 62 46 68 Q54 62 62 68 Q70 62 77 68 L75 74 L15 74 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Tomate rojo y queso amarillo -->
+              <rect x="17" y="74" width="56" height="5" rx="2.5" fill="#DC2626" stroke="#1E293B" stroke-width="2.5"/>
+              <polygon points="22,79 36,79 29,88" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <polygon points="50,79 66,79 58,88" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
+              <!-- Carne artesanal -->
+              <rect x="16" y="81" width="58" height="9" rx="4.5" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+              <!-- Pan inferior -->
+              <path d="M18 90 L72 90 C72 98 64 102 45 102 C26 102 18 98 18 90 Z" fill="#FB923C" stroke="#1E293B" stroke-width="3.5"/>
+            </svg>
+          </div>
+          <span class="font-display font-extrabold text-xl text-white">LA <span class="text-orange-500">CUCHA</span></span>
+          <p class="text-xs text-amber-400 font-semibold italic mt-1">«¡El sabor que nos une, la eficiencia que nos mueve!»</p>
+          <p class="text-xs text-slate-400 mt-2">Barrio Tricentenario, Medellín, Antioquia • Unidad de Negocio Gastronómica.</p>
+        </div>
+        <div class="text-xs space-y-1 text-slate-400">
+          <div class="font-bold text-slate-200">Proyecto Formativo SENA</div>
+          <div>Tecnólogo en Gestión Administrativa • Ficha 3313680</div>
+          <div>Competencia: Facilitar el servicio a los clientes internos</div>
+        </div>
+        <div class="md:text-right text-xs text-slate-400 space-y-1">
+          <div class="font-bold text-slate-200">Marco Normativo Aplicado</div>
+          <div>NTC 1486 • GTC 185 • Res. 2674 INVIMA • Ley 594/2000</div>
+          <div class="text-slate-500 pt-1">© 2026 Portafolio de Soporte Administrativo Interno</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- =====================================================================
+  MODAL 1: FICHA TÉCNICA DETALLADA DE SERVICIO (DIRECTRIZ SENA)
+  ====================================================================== -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full border border-orange-200 shadow-2xl overflow-hidden my-8 animate-panel">
+      <!-- Header del Modal -->
+      <div id="modal-service-header" class="brand-gradient p-6 text-white flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-service-code" class="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-mono font-bold">SER-ADM-01</span>
+          <h3 id="modal-service-title" class="font-display text-xl sm:text-2xl font-extrabold mt-2">Nombre del Servicio</h3>
+          <p id="modal-service-subtitle" class="text-orange-100 text-xs mt-1">Línea Estratégica del Portafolio</p>
+        </div>
+        <button onclick="closeServiceModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors" aria-label="Cerrar ficha">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <!-- Cuerpo de la Ficha Técnica con todos los campos exigidos -->
+      <div id="modal-service-body" class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto text-sm">
+        <!-- Inyectado dinámicamente -->
+      </div>
+      
+      <!-- Footer del Modal -->
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="closeServiceModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100">Cerrar Ficha</button>
+        <button id="modal-request-btn" class="px-5 py-2.5 rounded-xl brand-gradient text-white font-bold text-xs shadow-sm hover:brightness-105 flex items-center gap-1.5">
+          Solicitar este Servicio Ahora
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- =====================================================================
+  MODAL 2: RADICADOR OFICIAL DE SOLICITUDES INTERNAS
+  ====================================================================== -->
+  <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-orange-200 shadow-2xl overflow-hidden my-8 animate-panel">
+      <div class="bg-slate-900 p-6 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Mesa de Servicio Interno</span>
+          <h3 class="font-display text-xl font-extrabold mt-0.5">Solicitudes de Soporte Administrativo</h3>
+        </div>
+        <button onclick="closeTicketModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <form id="ticket-form" onsubmit="submitTicket(event)" class="p-6 space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Funcionario Solicitante *</label>
+            <input type="text" id="t-name" required placeholder="Ej. Carlos Gómez" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Área Cliente Interno *</label>
+            <select id="t-area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none bg-white">
+              <option value="Cocina y Plancha">Cocina y Plancha</option>
+              <option value="Caja y Servicio">Caja y Servicio</option>
+              <option value="Logística y Domicilios">Logística y Domicilios</option>
+              <option value="Dirección General">Dirección General</option>
+            </select>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Línea de Servicio del Portafolio *</label>
+          <select id="t-service" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none bg-white">
+            <option value="SER-ADM-01">SER-ADM-01: Compras y Suministros (PEPS)</option>
+            <option value="SER-ADM-02">SER-ADM-02: Gestión Documental y Papelería</option>
+            <option value="SER-ADM-03">SER-ADM-03: Mantenimiento e Infraestructura</option>
+            <option value="SER-ADM-04">SER-ADM-04: Proveedores, Tesorería y Base Caja</option>
+          </select>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nivel de Prioridad *</label>
+            <select id="t-priority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none bg-white">
+              <option value="Alta">Alta (Emergencia en turno)</option>
+              <option value="Media" selected>Media (Operación diaria)</option>
+              <option value="Baja">Baja (Programada)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Canal de Notificación</label>
+            <input type="text" readonly value="WhatsApp Soporte + Bitácora" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-xs font-semibold">
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Detalle del Requerimiento *</label>
+          <textarea id="t-desc" rows="2" required placeholder="Describe el insumo, falla técnica o soporte requerido..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none"></textarea>
+        </div>
+        
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeTicketModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs">Cancelar</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl brand-gradient text-white font-bold text-xs shadow-md hover:brightness-105">Generar Ticket ANS</button>
+        </div>
+      </form>
+      
+      <!-- Resultado del Ticket Generado -->
+      <div id="ticket-result" class="hidden p-6 bg-green-50/70 border-t border-green-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-green-800 bg-green-200/70 px-3 py-1 rounded-full">
+            ✓ RADICADO EXITOSAMENTE
+          </span>
+          <span id="res-ticket-code" class="font-mono font-black text-slate-900 text-sm">TCK-2026-001</span>
+        </div>
+        <p id="res-ticket-summary" class="text-xs text-slate-700 leading-relaxed"></p>
+        <div class="p-3 rounded-xl bg-white border border-green-200 flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-600">Tiempo Máximo Comprometido (ANS):</span>
+          <span id="res-ticket-ans" class="font-extrabold text-orange-600">Máximo 30 minutos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Notificación Toast Flotante -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-orange-500/40 text-xs font-semibold">
+    <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+    <span id="toast-message">Acción completada</span>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
