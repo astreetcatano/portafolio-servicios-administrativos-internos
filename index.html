@@ -42,7 +42,6 @@
 </head>
 <body class="antialiased selection:bg-orange-200 selection:text-orange-900">
   
-  
 <!-- Barra de Identificación del Equipo Desarrollador SENA -->
 <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4 border-b border-orange-500/30 no-print">
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
@@ -77,7 +76,6 @@
   </div>
 </div>
 
-  
   <!-- Menú Principal Sticky -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -683,7 +681,7 @@
       
       <!-- Canales Oficiales de Comunicación Interna (GTC 185) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Canal 1:  -->
+        <!-- Canal 1: Pre-Turno -->
         <div class="bg-white rounded-2xl p-5 border border-orange-200/80 shadow-card flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -839,12 +837,12 @@
           <span class="text-xs font-extrabold uppercase tracking-wider text-red-600">Anexos Normalizados • Control Documental</span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Formatos Oficiales de Solicitud y Control</h2>
           <p class="text-slate-600 text-sm mt-1 max-w-2xl">
-            Diligencia en línea cualquiera de los <strong>4 formatos codificados bajo la GTC 185</strong> para gestionar requerimientos internos, recepción PEPS, arqueo de caja o mantenimiento técnico.
+            Diligencia en línea cualquiera de los <strong>8 formatos codificados bajo la GTC 185</strong> para gestionar requerimientos operativos, financieros, de mantenimiento o talento humano.
           </p>
         </div>
       </div>
       
-      <!-- Selector de los 4 Formatos Oficiales -->
+      <!-- Selector de los 8 Formatos Oficiales -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
         <button onclick="selectForm('FOR-ADM-01')" id="tab-FOR-ADM-01" class="form-selector-btn p-4 rounded-2xl border-2 border-orange-500 bg-orange-50 text-left transition-all">
           <span class="text-[11px] font-extrabold text-orange-700 block">FOR-ADM-01</span>
@@ -861,6 +859,23 @@
         <button onclick="selectForm('FOR-MAN-04')" id="tab-FOR-MAN-04" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-red-400 text-left transition-all">
           <span class="text-[11px] font-extrabold text-red-600 block">FOR-MAN-04</span>
           <span class="font-bold text-slate-900 text-sm block mt-0.5">Orden de Mantenimiento Técnico</span>
+        </button>
+
+        <button onclick="selectForm('FOR-TH-05')" id="tab-FOR-TH-05" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-orange-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-orange-600 block">FOR-TH-05</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Solicitud de Permiso Laboral</span>
+        </button>
+        <button onclick="selectForm('FOR-TH-06')" id="tab-FOR-TH-06" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-green-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-green-700 block">FOR-TH-06</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Solicitud de Vacaciones</span>
+        </button>
+        <button onclick="selectForm('FOR-TH-07')" id="tab-FOR-TH-07" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-amber-700 block">FOR-TH-07</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Licencia de Maternidad</span>
+        </button>
+        <button onclick="selectForm('FOR-TH-08')" id="tab-FOR-TH-08" class="form-selector-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-red-400 text-left transition-all">
+          <span class="text-[11px] font-extrabold text-red-600 block">FOR-TH-08</span>
+          <span class="font-bold text-slate-900 text-sm block mt-0.5">Traslado de Área o Puesto</span>
         </button>
       </div>
       
@@ -897,9 +912,9 @@
         <!-- Pie de Control Documental (Elaboró, Revisó, Aprobó) y Botones -->
         <div class="bg-slate-50 border-t-2 border-slate-300 p-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="grid grid-cols-3 gap-4 text-[11px] text-slate-600 w-full sm:w-auto">
-            <div><span class="font-bold text-slate-800 block">Elaboró:</span> Equipo SENA 3313680</div>
-            <div><span class="font-bold text-slate-800 block">Revisó:</span> Líder Administrativo</div>
-            <div><span class="font-bold text-slate-800 block">Aprobó:</span> Gerencia La Cucha</div>
+            <div><span class="font-bold text-slate-800 block">Elaboró:</span> <img src="img/kelly-tapia.png" class="w-40" style="height: 40px;"> Equipo SENA 3313680</div>
+            <div><span class="font-bold text-slate-800 block">Revisó:</span> <img src="img/emily-echavarria.png" class="w-40" style="height: 40px;"> Líder Administrativo</div>
+            <div><span class="font-bold text-slate-800 block">Aprobó:</span> <img src="img/edwin-catano.png" class="w-40" style="height: 40px;"> Gerencia La Cucha</div>
           </div>
           <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end no-print">
             <button onclick="saveFormToast()" class="px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
@@ -1032,12 +1047,16 @@
         </div>
         
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Línea de Servicio del Portafolio *</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Línea de Servicio o Formato *</label>
           <select id="t-service" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none bg-white">
             <option value="SER-ADM-01">SER-ADM-01: Compras y Suministros (PEPS)</option>
             <option value="SER-ADM-02">SER-ADM-02: Gestión Documental y Papelería</option>
             <option value="SER-ADM-03">SER-ADM-03: Mantenimiento e Infraestructura</option>
             <option value="SER-ADM-04">SER-ADM-04: Proveedores, Tesorería y Base Caja</option>
+            <option value="FOR-TH-05">FOR-TH-05: Solicitud de Permiso Laboral</option>
+            <option value="FOR-TH-06">FOR-TH-06: Solicitud de Vacaciones</option>
+            <option value="FOR-TH-07">FOR-TH-07: Licencia de Maternidad</option>
+            <option value="FOR-TH-08">FOR-TH-08: Traslado de Área o Puesto de Trabajo</option>
           </select>
         </div>
         

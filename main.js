@@ -1,5 +1,5 @@
 // 1. DATOS DE LAS 4 FICHAS TÉCNICAS DEL PORTAFOLIO (EXIGENCIA SENA)
- const servicesData = [
+const servicesData = [
   {
     code: 'SER-ADM-01',
     line: 'Línea 1 • Aprovisionamiento',
@@ -389,13 +389,17 @@ function submitTicket(e) {
     'SER-ADM-01': 'Suministro inmediato en apertura / Compra Miércoles o Sábado',
     'SER-ADM-02': 'Máximo 30 minutos tras radicación',
     'SER-ADM-03': priority === 'Alta' ? 'Emergencia: Máximo 2 horas' : 'Mantenimiento preventivo mensual',
-    'SER-ADM-04': 'Base caja 4:00 p.m. / Pago proveedores Lunes < 5:00 p.m.'
+    'SER-ADM-04': 'Base caja 4:00 p.m. / Pago proveedores Lunes < 5:00 p.m.',
+    'FOR-TH-05': 'Respuesta administrativa en máximo 24 horas (o inmediata en urgencia)',
+    'FOR-TH-06': 'Programación y notificación con mínimo 15 días hábiles de antelación',
+    'FOR-TH-07': 'Radicación y trámite ante EPS/nómina en máximo 48 horas hábiles',
+    'FOR-TH-08': 'Aprobación y acta de traslado antes de iniciar el nuevo turno'
   };
   
   const code = `TCK-2026-${String(ticketCounter++).padStart(3, '0')}`;
   document.getElementById('res-ticket-code').textContent = code;
   document.getElementById('res-ticket-summary').innerHTML = `<strong>${name}</strong> (${area}) radicó solicitud en <strong>${service}</strong> con prioridad <strong>${priority}</strong>: <em>"${desc}"</em>.`;
-  document.getElementById('res-ticket-ans').textContent = ansMap[service];
+  document.getElementById('res-ticket-ans').textContent = ansMap[service] || 'Sujeto a ANS del portafolio';
   document.getElementById('ticket-result').classList.remove('hidden');
   showToast(`Ticket ${code} radicado exitosamente`);
 }
@@ -425,7 +429,7 @@ function calculateKPIs() {
   csatEl.className = `text-xl font-black ${csat >= 4.2 ? 'text-green-600' : 'text-amber-600'}`;
 }
 
-// 9. FORMATOS OFICIALES EDITABLES GTC 185 (4 ANEXOS)
+// 9. FORMATOS OFICIALES EDITABLES GTC 185 (8 ANEXOS)
 const formsTemplates = {
   'FOR-ADM-01': {
     title: 'FORMATO DE REQUISICIÓN DE INSUMOS Y PAPELERÍA',
@@ -534,6 +538,80 @@ const formsTemplates = {
                         <label class="font-bold text-slate-700 block">Descripción Técnica de la Falla o Revisión:</label>
                         <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300">Fluctuación en termostato de cuba izquierda. Se notifica al técnico aliado autorizado cumpliendo tiempo máximo de atención de 2 horas.</textarea>
                     </div>`
+  },
+  'FOR-TH-05': {
+    title: 'FORMATO DE SOLICITUD DE PERMISO LABORAL',
+    html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Nombre del Funcionario:</label><input type="text" value="Mateo Restrepo Ríos" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Cargo y Área Actual:</label><input type="text" value="Auxiliar de Operativa • Cocina" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Tipo de Permiso:</label><select class="w-full p-2 rounded-lg border border-slate-300 bg-white"><option>Cita Médica / EPS</option><option>Calamidad Doméstica</option><option>Diligencia Personal</option><option>Estudio / Trámite Oficial</option></select></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha del Permiso:</label><input type="date" value="2026-12-04" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Franja Horaria Solicitada:</label><input type="text" value="04:00 p. m. - 06:30 p. m. (2.5 h)" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-orange-700"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Cobertura de Turno:</label><input type="text" value="Releva Auxiliar de Turno / Pre-turno" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                    </div>
+                    <div class="text-xs space-y-2">
+                        <label class="font-bold text-slate-700 block">Motivo, Soporte Anexo y Acuerdo de Reposición / Compensación:</label>
+                        <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300">Control médico programado en EPS Medellín. Se adjunta certificado de asistencia y se coordina cubrimiento operativo sin afectar el ANS de despacho.</textarea>
+                    </div>`
+  },
+  'FOR-TH-06': {
+    title: 'FORMATO DE SOLICITUD Y PROGRAMACIÓN DE VACACIONES',
+    html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Nombre del Funcionario:</label><input type="text" value="Camila Andrea López" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Cargo y Área:</label><input type="text" value="Cajera Principal • Comercial" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Período Causado:</label><input type="text" value="2025 - 2026 (15 días hábiles)" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha Inicio:</label><input type="date" value="2026-12-14" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha Final:</label><input type="date" value="2026-12-28" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Reintegro a Labores:</label><input type="date" value="2026-12-29" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-green-700"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Días Disfrutados:</label><input type="text" value="15 días" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-center"></div>
+                    </div>
+                    <div class="text-xs space-y-2">
+                        <label class="font-bold text-slate-700 block">Empalme Operativo, Custodia de Caja y Observaciones:</label>
+                        <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300">Empalme de arqueo diario (FOR-TES-03), claves de datáfono y control de comandas asignado a Auxiliar de Comercial con supervisión de Gerencia.</textarea>
+                    </div>`
+  },
+  'FOR-TH-07': {
+    title: 'FORMATO DE REPORTE Y TRÁMITE DE LICENCIA DE MATERNIDAD',
+    html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Nombre de la Funcionaria:</label><input type="text" value="Valentina Ortiz Henao" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Cargo y Área:</label><input type="text" value="Auxiliar Administrativa • Soporte" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">EPS / Certificado Médico:</label><input type="text" value="Sura EPS • Cert. #LM-90481" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha Parto / Inicio:</label><input type="date" value="2026-12-05" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha Vencimiento (18 sem):</label><input type="date" value="2027-04-11" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-amber-800"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha Probable Reintegro:</label><input type="date" value="2027-04-12" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-green-700"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Duración Legal:</label><input type="text" value="126 días (18 sem)" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-center"></div>
+                    </div>
+                    <div class="text-xs space-y-2">
+                        <label class="font-bold text-slate-700 block">Soporte Documental, Reemplazo Temporal y Lactancia:</label>
+                        <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300">Se adjunta certificado de licencia emitido por médico tratante y registro civil/nacido vivo según corresponda. Reemplazo asignado en soporte administrativo y programación posterior de hora de lactancia.</textarea>
+                    </div>`
+  },
+  'FOR-TH-08': {
+    title: 'FORMATO DE TRASLADO DE ÁREA O PUESTO DE TRABAJO',
+    html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Nombre del Funcionario:</label><input type="text" value="Sebastián Mejía Toro" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Área / Puesto Origen:</label><input type="text" value="Domicilios • Auxiliar Comercial" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Área / Puesto Destino:</label><input type="text" value="Cocina y Plancha • Auxiliar Operativa" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-orange-700"></div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div><label class="font-bold text-slate-600 block mb-1">Fecha Efectiva del Traslado:</label><input type="date" value="2026-12-07" class="w-full p-2 rounded-lg border border-slate-300"></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">Modalidad del Traslado:</label><select class="w-full p-2 rounded-lg border border-slate-300 bg-white"><option>Temporal (Cobertura / Apoyo)</option><option>Definitivo (Reubicación Interna)</option><option>Por Ergonomía / Salud Ocupacional</option></select></div>
+                        <div><label class="font-bold text-slate-600 block mb-1">EPP / Dotación y Carné:</label><input type="text" value="Verificado BPM / Delantal y Cofia" class="w-full p-2 rounded-lg border border-slate-300 font-bold text-green-700"></div>
+                    </div>
+                    <div class="text-xs space-y-2">
+                        <label class="font-bold text-slate-700 block">Justificación Administrativa, Entrega de Inventario/Caja y Acta de Compromiso:</label>
+                        <textarea rows="2" class="w-full p-2.5 rounded-xl border border-slate-300">Optimización de capacidad operativa en hora pico y rotación interna del personal. Se realiza entrega formal de implementos del puesto anterior y capacitación en protocolos PEPS/BPM del nuevo puesto.</textarea>
+                    </div>`
   }
 };
 
@@ -632,7 +710,6 @@ document.addEventListener('click', (e) => {
 
     splash.style.left = `${e.clientX}px`;
     splash.style.top = `${e.clientY}px`;
-    
 
     document.body.appendChild(splash);
 
